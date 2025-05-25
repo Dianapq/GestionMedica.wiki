@@ -31,7 +31,7 @@ Lo que mostrará la plataforma:
 
 Todos los usuarios acceden mediante credenciales seguras y su actividad queda registrada para garantizar trazabilidad, privacidad y cumplimiento de normas sanitarias y legales.
 
-**1.Requerimientos Funcionales**
+## **1.Requerimientos Funcionales**
 * Registro de Usuarios: el sistema debe permitir el registro y autenticación segura de los usuarios correspondientes a su rol.
 * El sistema debe permitir registrar nuevos datos si se requiere actualizar la información personal.
 * El sistema debe permitir anexar nueva información en la historia clínica, como diagnósticos y prescripciones y actualizarla una vez finalice la consulta.
@@ -57,7 +57,7 @@ Todos los usuarios acceden mediante credenciales seguras y su actividad queda re
 * Mantenibilidad: el sistema debe estar desarrollado en TypeScript y debe tener una arquitectura modular para facilitar el mantenimiento, además debe tener un desarrollo en Angular para el frontend y Nest.js para el backend.
 * Usabilidad: la interfaz debe ser intuitiva y accesible, cumpliendo con estándares de usabilidad para pacientes de distintas edades.
 
-**2. Priorización de atributos de calidad.**
+## **2. Priorización de atributos de calidad.**
 * Seguridad (Alta/Alta): la seguridad es prioritaria ya que se trata de información médica confidencial.
 * Privacidad (Alta/Alta): existen normas legales y sanitarias como el consentimiento informado o autorización para manipulación de datos.
 * Integridad de los Datos (Alta/Alta): La información médica debe estar completa, correcta y protegida.
@@ -69,28 +69,29 @@ Todos los usuarios acceden mediante credenciales seguras y su actividad queda re
 * Interoperabilidad (Media/Media): permite la integración con EPS, laboratorios, etc.
 * Adaptabilidad (Baja/Media): permite que la plataforma sea adaptable para otros tipos de servicio o entornos.
 
-**3. Definición de ASR’s.**
-Tiempo optimo de reserva de citas.
+## **3. Definición de ASR’s.**
+
+* Tiempo optimo de reserva de citas.
 Descripción: El sistema debe garantizar que las solicitudes de reserva de citas se procesen en un tiempo máximo de 2 segundos, incluso ante concurrencia alta.
 Escenario Relacionado: Latencia en Reserva de Citas.
 
-Tiempo de respuesta para consulta de historial médico.
+* Tiempo de respuesta para consulta de historial médico.
 Descripción: El sistema debe permitir que un paciente consulte su historial clínico completo en un tiempo máximo de 2 segundos desde que realiza la solicitud.
 Escenario Relacionado: Latencia en Consulta de Historial Médico.
 
-Escalabilidad para la expansión de sedes.
+* Escalabilidad para la expansión de sedes.
 Descripción: El sistema debe soportar la incorporación de nuevas sedes médicas sin necesidad de rediseños arquitectónicos, garantizando eficiencia y continuidad operativa.
 Escenario Relacionado: Escalabilidad ante Registro de Nuevas Sedes.
 
-Escalabilidad para incremento masivo de usuarios.
+* Escalabilidad para incremento masivo de usuarios.
 Descripción: El sistema debe escalar automáticamente su capacidad para atender un incremento repentino de usuarios (hasta 3 veces el volumen normal), manteniendo un máximo de error del 5%.
 Escenario Relacionado: Escalabilidad bajo Incremento de Usuarios por Campaña de Salud.
 
-Disponibilidad continua bajo alta concurrencia.
+* Disponibilidad continua bajo alta concurrencia.
 Descripción: El sistema debe mantener al menos el 99% de disponibilidad operacional cuando existan hasta 1000 usuarios concurrentes.
 Escenario Relacionado: Disponibilidad en Alta Concurrencia de Usuarios.
 
-Recuperación automática ante fallos críticos.
+* Recuperación automática ante fallos críticos.
 Descripción: El sistema debe detectar fallos en servicios críticos y recuperarse automáticamente en un tiempo no superior a 1 minuto.
 Escenario Relacionado: Recuperación ante Falla de Servicios Críticos.
 
