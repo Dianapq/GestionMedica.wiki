@@ -1,30 +1,33 @@
-GESTIÓN DE SERVICIOS CLÍNICOS
-Lo que mostrará la plataforma: 
-●	Reserva de citas.
-●	Atención presencial y remota.
-●	Seguimiento de estado de salud.
+# GESTIÓN DE SERVICIOS CLÍNICOS
+Lo que mostrará la plataforma:
+ 
+* Reserva de citas.
+* Atención presencial y remota.
+* Seguimiento de estado de salud.
 
 ●	Pacientes:
-o	Nombre completo.
-o	DI
-o	Fecha nacimiento.
-o	Info. contacto.
-o	Historial medico.
-o	Cobertura de salud.
+* Nombre completo.
+* DI
+* Fecha nacimiento.
+* Info. contacto.
+* Historial medico.
+* Cobertura de salud.
+
 
 ●	Profesionales Medicos:
-o	Nombre completo.
-o	Especialidad.
-o	Licencia medica.
-o	Horario de atencion.
-o	Consultorios asignados.
-o	Acceso a historias clinicas.
-o	Acceso a prescripciones.
+* Nombre completo.
+* Especialidad.
+* Licencia medica.
+* Horario de atencion.
+* Consultorios asignados.
+* Acceso a historias clinicas.
+* Acceso a prescripciones.
 
 ●	Personal Administrativo (Configuracion de la clínica):
-o	Gestion de usuarios.
-o	Horarios disponibles.
-o	Operacion diaria.
+* Gestion de usuarios.
+* Horarios disponibles.
+* Operacion diaria.
+
 
 Todos los usuarios acceden mediante credenciales seguras y su actividad queda registrada para garantizar trazabilidad, privacidad y cumplimiento de normas sanitarias y legales.
 
