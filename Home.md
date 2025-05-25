@@ -95,43 +95,44 @@ Escenario Relacionado: Disponibilidad en Alta Concurrencia de Usuarios.
 Descripción: El sistema debe detectar fallos en servicios críticos y recuperarse automáticamente en un tiempo no superior a 1 minuto.
 Escenario Relacionado: Recuperación ante Falla de Servicios Críticos.
 
-5.Justificación de decisiones arquitectónicas.
+## **4. Escenarios de calidad. **
+
+## **5. Justificación de decisiones arquitectónicas.**
+
 La arquitectura del sistema fue diseñada para garantizar el cumplimiento de los requisitos funcionales y no funcionales, especialmente los atributos de calidad priorizados: latencia, disponibilidad y escalabilidad.
-●	Procesamiento rápido para reservas de citas
+* Procesamiento rápido para reservas de citas
 Decisión: utilizar mecanismos de encolado y procesamiento optimizado para las reservas de citas médicas. Justificación: para cumplir con el ASR de Tiempo Óptimo de Reserva de Citas, se requiere una arquitectura que minimice tiempos de espera y asegure respuesta en ≤ 2 segundos, incluso bajo alta concurrencia 
-●	Optimización de consultas para historial clínico
+* Optimización de consultas para historial clínico
 Decisión: implementar consultas eficientes, paginadas o por demanda, sobre los historiales clínicos.
 Justificación: para lograr el ASR de Tiempo de Respuesta para Consulta de Historial Médico, es necesario minimizar la cantidad de datos transferidos y optimizar el acceso a la información más relevante.
-●	Alta disponibilidad para soportar alta concurrencia
+* Alta disponibilidad para soportar alta concurrencia
 Decisión: implementar redundancia de servicios críticos, balanceadores de carga y replicación de bases de datos.
 Justificación: para cumplir el ASR de Disponibilidad Continua bajo Alta Concurrencia, es fundamental evitar puntos únicos de falla y distribuir la carga entre múltiples instancias del sistema.
-●	Mecanismos de recuperación automática ante fallos
+* Mecanismos de recuperación automática ante fallos
 Decisión: integrar monitoreo proactivo y recuperación automática de servicios ante fallas (autohealing).
 Justificación: para garantizar el ASR de Recuperación Automática ante Fallos Críticos, es clave que el sistema detecte fallos y se recupere solo, manteniendo la disponibilidad requerida.
-●	Arquitectura modular para escalabilidad de sedes
+* Arquitectura modular para escalabilidad de sedes
 Decisión: adoptar una arquitectura modular basada en servicios independientes para cada sede.
 Justificación: para lograr el ASR de Escalabilidad para la Expansión de Sedes, la modularidad facilita la incorporación de nuevas unidades médicas sin afectar la operación de las existentes.
-●	Elasticidad para manejar crecimiento masivo de usuarios
+* Elasticidad para manejar crecimiento masivo de usuarios
 Decisión: usar infraestructura escalable dinámicamente (autoescalado horizontal o vertical según demanda).
 Justificación: para cumplir el ASR de Escalabilidad para Incremento Masivo de Usuarios, se debe permitir que los recursos se ajusten automáticamente ante aumentos inesperados en la carga del sistema.
 
-7. Modelos de Datos
-Entidades y Relaciones (ER)
-●	Usuario (id, nombre, email, rol, credenciales, activo)
-●	Paciente (extends Usuario + documento, fecha_nacimiento, cobertura_id)
-●	Profesional (extends Usuario + licencia, especialidad_id, horarios)
-●	Administrador (extends Usuario)
-●	Sede (id, nombre, dirección, datos_contacto)
-●	Consultorio (id, sede_id, código, capacidad)
-●	Cita (id, paciente_id, profesional_id, consultorio_id?, modalidad, motivo, estado, fecha_hora)
-●	HistoriaClínica (id, paciente_id, profesional_id, cit a_id, diagnósticos, exámenes, observaciones)
-●	Prescripción (id, historia_id, profesional_id, indicaciones, medicamentos, fecha)
-●	SesiónRemota (id, cita_id, tokens_seguridad, registro_audio/video)
-●	Cobertura (id, proveedor, plan)
-●	Auditoría (id, usuario_id, acción, timestamp, detalles)
+## **7. Modelos de Datos**
+
+* Entidades y Relaciones (ER)
+* Usuario (id, nombre, email, rol, credenciales, activo)
+* Paciente (extends Usuario + documento, fecha_nacimiento, cobertura_id)
+* Profesional (extends Usuario + licencia, especialidad_id, horarios)
+* Administrador (extends Usuario)
+* Sede (id, nombre, dirección, datos_contacto)
+* Consultorio (id, sede_id, código, capacidad)
+* Cita (id, paciente_id, profesional_id, consultorio_id?, modalidad, motivo, estado, fecha_hora)
+* HistoriaClínica (id, paciente_id, profesional_id, cit a_id, diagnósticos, exámenes, observaciones)
+
 Propuesta de Arquitectura Técnica
-Backend (Nest.js)
-●	Monorepo o microservicios con @nestjs/cli: Auth Module: JWT, Passport, OAuth2.
+* Backend (Nest.js)
+* Monorepo o microservicios con @nestjs/cli: Auth Module: JWT, Passport, OAuth2.
 src/
 │
 ├── auth/                # Autenticación, JWT, estrategias
@@ -143,10 +144,10 @@ src/
 ├── common/              # Pipes, guards, interceptors, decorators
 └── main.ts              # Punto de entrada
 
-●	WebSockets/Gateway: notificaciones en tiempo real.
-●	Contenedores: Dockerfile por servicio, agrupados con Docker Compose o Kubernetes.
+* WebSockets/Gateway: notificaciones en tiempo real.
+
 Frontend (Angular)
-●	Estructura de Módulos:
+* Estructura de Módulos:
 src/
 ├── app/
 │   ├── auth/                  # Autenticación y guardias
@@ -156,6 +157,39 @@ src/
 │   │   ├── services/          # Servicios RESTful
 │   ├── environment.ts         # URL del API backend
 
-●	Servicios HTTP con HttpClient y guardas (RouteGuards) para RBAC.
-●	UI Library: Angular Material o shadcn/ui con Tailwind.
+* Servicios HTTP con HttpClient y guardas (RouteGuards) para RBAC.
+* UI Library: Angular Material o shadcn/ui con Tailwind.
+
+## **8. Pruebas funcionales para asegurar el correcto ingreso y salida de datos.**
+
+Registro y autenticación de usuarios:
+* Caso de prueba: registro de un nuevo paciente, profesional y administrativo.
+* Verificación: el sistema debe almacenar los datos y permitir el inicio de sesión.
+* Salida esperada: usuario registrado correctamente.
+* Caso de prueba: ingresar un usuario con credenciales incorrectas.
+* Verificación: el sistema debe mostrar un mensaje de error, acceso denegado.
+* Caso de prueba: ingresar un usuario con credenciales correctas.
+* Verificación: el sistema debe desplegar el perfil del usuario según su rol correspondiente.
+
+Actualización de datos personales:
+* Caso de prueba: un usuario realiza la actualización de su información personal.
+* Verificación: el cambio debe reflejarse inmediatamente en su perfil.
+* Manejo de historia clínica
+* Caso de prueba: se agrega un diagnóstico o prescripción médica durante la consulta.
+* Salida esperada: el historial médico debe actualizarse con la nueva información.
+* Verificación: consultar la historia clínica después de una actualización para validar que el registro o actualización sea correcto.
+
+Reserva, modificación y cancelación de citas:
+* Caso de prueba: reservar una cita eligiendo la modalidad, motivo y el profesional.
+* Verificación: el paciente debe poder ver toda la información de la cita en su perfil.
+* Caso de prueba: modificar o cancelar una cita.
+* Verificación: el paciente o personal autorizado cancela la cita, se debe mostrar mensaje en el perfil del paciente y la agenda se debe actualizar.
+
+Pruebas de roles y permisos correspondientes:
+* Caso de prueba: acceso restringido dependiendo del rol.
+* Verificación:
+Los pacientes no pueden modificar datos administrativos ni historias clínicas ajenas.
+Los profesionales solo pueden editar historias clínicas.
+El área administrativa puede gestionar usuarios, horarios de citas, pero no tiene permitido modificar historias clínicas.
+
 
