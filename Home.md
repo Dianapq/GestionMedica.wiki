@@ -97,6 +97,8 @@ Escenario Relacionado: Recuperación ante Falla de Servicios Críticos.
 
 ## **4. Escenarios de calidad. **
 
+https://drive.google.com/drive/folders/1VEZNdmVI2kIEKrSFXyt5Hmk1WvBCY6wC?usp=sharing
+
 ## **5. Justificación de decisiones arquitectónicas.**
 
 La arquitectura del sistema fue diseñada para garantizar el cumplimiento de los requisitos funcionales y no funcionales, especialmente los atributos de calidad priorizados: latencia, disponibilidad y escalabilidad.
@@ -118,17 +120,9 @@ Justificación: para lograr el ASR de Escalabilidad para la Expansión de Sedes,
 Decisión: usar infraestructura escalable dinámicamente (autoescalado horizontal o vertical según demanda).
 Justificación: para cumplir el ASR de Escalabilidad para Incremento Masivo de Usuarios, se debe permitir que los recursos se ajusten automáticamente ante aumentos inesperados en la carga del sistema.
 
-## **7. Modelos de Datos**
+## **6. Uso de Github para el versionamiento.**
 
-* Entidades y Relaciones (ER)
-* Usuario (id, nombre, email, rol, credenciales, activo)
-* Paciente (extends Usuario + documento, fecha_nacimiento, cobertura_id)
-* Profesional (extends Usuario + licencia, especialidad_id, horarios)
-* Administrador (extends Usuario)
-* Sede (id, nombre, dirección, datos_contacto)
-* Consultorio (id, sede_id, código, capacidad)
-* Cita (id, paciente_id, profesional_id, consultorio_id?, modalidad, motivo, estado, fecha_hora)
-* HistoriaClínica (id, paciente_id, profesional_id, cit a_id, diagnósticos, exámenes, observaciones)
+GitHub: se usará para gestionar el control del proyecto ya que permite almacena el código fuente y la colaboración del equipo. Permite tener control de versiones y revertir cambios o implementar mejoras. 
 
 Propuesta de Arquitectura Técnica
 * Backend (Nest.js)
@@ -151,6 +145,7 @@ src/
 
 Frontend (Angular)
 * Estructura de Módulos:
+```
 src/
 ├── app/
 │   ├── auth/                  # Autenticación y guardias
@@ -160,10 +155,12 @@ src/
 │   │   ├── services/          # Servicios RESTful
 │   ├── environment.ts         # URL del API backend
 
+```
+
 * Servicios HTTP con HttpClient y guardas (RouteGuards) para RBAC.
 * UI Library: Angular Material o shadcn/ui con Tailwind.
 
-## **8. Pruebas funcionales para asegurar el correcto ingreso y salida de datos.**
+## **7. Pruebas funcionales para asegurar el correcto ingreso y salida de datos.**
 
 Registro y autenticación de usuarios:
 * Caso de prueba: registro de un nuevo paciente, profesional y administrativo.
