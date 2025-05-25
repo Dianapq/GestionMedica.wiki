@@ -31,20 +31,20 @@ Lo que mostrará la plataforma:
 
 Todos los usuarios acceden mediante credenciales seguras y su actividad queda registrada para garantizar trazabilidad, privacidad y cumplimiento de normas sanitarias y legales.
 
-* 1.Requerimientos Funcionales
-Registro de Usuarios: el sistema debe permitir el registro y autenticación segura de los usuarios correspondientes a su rol.
-El sistema debe permitir registrar nuevos datos si se requiere actualizar la información personal.
-El sistema debe permitir anexar nueva información en la historia clínica, como diagnósticos y prescripciones y actualizarla una vez finalice la consulta.
-Cada rol debe tener acceso solo a sus funciones correspondientes.
-Visualización de la plataforma para pacientes: los pacientes deben poder visualizar su historial clínico, citas próximas, recetas y prescripciones
-El sistema debe registrar y guardar la actividad de los usuarios para garantizar trazabilidad.
-Los profesionales deben poder crear y actualizar registros clínicos durante la atención médica.
-Reserva de citas médicas: los pacientes deben poder reservar citas médicas según la modalidad (presencial/remota), horario y profesional disponible.
-El sistema debe asignar citas de manera automática teniendo en cuenta la disponibilidad del profesional y consultorio.
-En el sistema se debe poder modificar o cancelar citas cuando se requiera solo por personal autorizado.
-Consultas remotas: el sistema debe verificar la identidad del paciente y registrar el consentimiento informado.
-El personal administrativo debe poder gestionar información como sedes, horarios y consultorios, usuarios y operaciones diarias.
-El sistema debe poder generar reportes a partir de datos simulados para la toma de decisiones y estos deben ser visiblesgpt para poder realizar análisis de patrones de uso y desempeño del sistema.
+**1.Requerimientos Funcionales**
+* Registro de Usuarios: el sistema debe permitir el registro y autenticación segura de los usuarios correspondientes a su rol.
+* El sistema debe permitir registrar nuevos datos si se requiere actualizar la información personal.
+* El sistema debe permitir anexar nueva información en la historia clínica, como diagnósticos y prescripciones y actualizarla una vez finalice la consulta.
+* Cada rol debe tener acceso solo a sus funciones correspondientes.
+* Visualización de la plataforma para pacientes: los pacientes deben poder visualizar su historial clínico, citas próximas, recetas y prescripciones
+* El sistema debe registrar y guardar la actividad de los usuarios para garantizar trazabilidad.
+* Los profesionales deben poder crear y actualizar registros clínicos durante la atención médica.
+* Reserva de citas médicas: los pacientes deben poder reservar citas médicas según la modalidad (presencial/remota), horario y profesional disponible.
+* El sistema debe asignar citas de manera automática teniendo en cuenta la disponibilidad del profesional y consultorio.
+* En el sistema se debe poder modificar o cancelar citas cuando se requiera solo por personal autorizado.
+* Consultas remotas: el sistema debe verificar la identidad del paciente y registrar el consentimiento informado.
+* El personal administrativo debe poder gestionar información como sedes, horarios y consultorios, usuarios y operaciones diarias.
+* El sistema debe poder generar reportes a partir de datos simulados para la toma de decisiones y estos deben ser visiblesgpt para poder realizar análisis de patrones de uso y desempeño del sistema.
 
 **Requerimientos No Funcionales**
 
@@ -69,7 +69,7 @@ El sistema debe poder generar reportes a partir de datos simulados para la toma 
 * Interoperabilidad (Media/Media): permite la integración con EPS, laboratorios, etc.
 * Adaptabilidad (Baja/Media): permite que la plataforma sea adaptable para otros tipos de servicio o entornos.
 
-3.Definición de ASR’s.
+**3. Definición de ASR’s.**
 Tiempo optimo de reserva de citas.
 Descripción: El sistema debe garantizar que las solicitudes de reserva de citas se procesen en un tiempo máximo de 2 segundos, incluso ante concurrencia alta.
 Escenario Relacionado: Latencia en Reserva de Citas.
