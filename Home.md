@@ -31,43 +31,44 @@ Lo que mostrará la plataforma:
 
 Todos los usuarios acceden mediante credenciales seguras y su actividad queda registrada para garantizar trazabilidad, privacidad y cumplimiento de normas sanitarias y legales.
 
-1.	Requerimientos Funcionales
+* 1.Requerimientos Funcionales
+Registro de Usuarios: el sistema debe permitir el registro y autenticación segura de los usuarios correspondientes a su rol.
+El sistema debe permitir registrar nuevos datos si se requiere actualizar la información personal.
+El sistema debe permitir anexar nueva información en la historia clínica, como diagnósticos y prescripciones y actualizarla una vez finalice la consulta.
+Cada rol debe tener acceso solo a sus funciones correspondientes.
+Visualización de la plataforma para pacientes: los pacientes deben poder visualizar su historial clínico, citas próximas, recetas y prescripciones
+El sistema debe registrar y guardar la actividad de los usuarios para garantizar trazabilidad.
+Los profesionales deben poder crear y actualizar registros clínicos durante la atención médica.
+Reserva de citas médicas: los pacientes deben poder reservar citas médicas según la modalidad (presencial/remota), horario y profesional disponible.
+El sistema debe asignar citas de manera automática teniendo en cuenta la disponibilidad del profesional y consultorio.
+En el sistema se debe poder modificar o cancelar citas cuando se requiera solo por personal autorizado.
+Consultas remotas: el sistema debe verificar la identidad del paciente y registrar el consentimiento informado.
+El personal administrativo debe poder gestionar información como sedes, horarios y consultorios, usuarios y operaciones diarias.
+El sistema debe poder generar reportes a partir de datos simulados para la toma de decisiones y estos deben ser visiblesgpt para poder realizar análisis de patrones de uso y desempeño del sistema.
 
-●	Registro de Usuarios: el sistema debe permitir el registro y autenticación segura de los usuarios correspondientes a su rol.
-●	El sistema debe permitir registrar nuevos datos si se requiere actualizar la información personal.
-●	El sistema debe permitir anexar nueva información en la historia clínica, como diagnósticos y prescripciones y actualizarla una vez finalice la consulta.
-●	Cada rol debe tener acceso solo a sus funciones correspondientes.
-●	Visualización de la plataforma para pacientes: los pacientes deben poder visualizar su historial clínico, citas próximas, recetas y prescripciones
-●	El sistema debe registrar y guardar la actividad de los usuarios para garantizar trazabilidad.
-●	Los profesionales deben poder crear y actualizar registros clínicos durante la atención médica.
-●	Reserva de citas médicas: los pacientes deben poder reservar citas médicas según la modalidad (presencial/remota), horario y profesional disponible.
-●	El sistema debe asignar citas de manera automática teniendo en cuenta la disponibilidad del profesional y consultorio.
-●	En el sistema se debe poder modificar o cancelar citas cuando se requiera solo por personal autorizado.
-●	Consultas remotas: el sistema debe verificar la identidad del paciente y registrar el consentimiento informado.
-●	El personal administrativo debe poder gestionar información como sedes, horarios y consultorios, usuarios y operaciones diarias.
-●	El sistema debe poder generar reportes a partir de datos simulados para la toma de decisiones y estos deben ser visiblesgpt para poder realizar análisis de patrones de uso y desempeño del sistema.
-Requerimientos No Funcionales
+**Requerimientos No Funcionales**
 
-●	Seguridad: el sistema debe garantizar la privacidad de la información cumpliendo con normativas legales y sanitarias.
-●	Autenticación: debe haber autenticación y control de acceso para cadsa uno de los roles.
-●	Escalabilidad: se debe generar una plataforma que sea escalable para dar cumplimiento con el requerimiento de uso de diferentes sedes.
-●	Disponibilidad: el sistema debe estar disponible el 99% del tiempo.
-●	Rendimiento: la reservación de citas, accesos al historial médico o prescripciones se debe hacer en menos de 2 segundos.
-●	Eficiencia: el sistema debe poder manejar varias consultas de manera simultánea sin que se vean tiempos de cargue largos, fallas o errores.
-●	Mantenibilidad: el sistema debe estar desarrollado en TypeScript y debe tener una arquitectura modular para facilitar el mantenimiento, además debe tener un desarrollo en Angular para el frontend y Nest.js para el backend.
-●	Usabilidad: la interfaz debe ser intuitiva y accesible, cumpliendo con estándares de usabilidad para pacientes de distintas edades.
+* Seguridad: el sistema debe garantizar la privacidad de la información cumpliendo con normativas legales y sanitarias.
+* Autenticación: debe haber autenticación y control de acceso para cadsa uno de los roles.
+* Escalabilidad: se debe generar una plataforma que sea escalable para dar cumplimiento con el requerimiento de uso de diferentes sedes.
+* Disponibilidad: el sistema debe estar disponible el 99% del tiempo.
+* Rendimiento: la reservación de citas, accesos al historial médico o prescripciones se debe hacer en menos de 2 segundos.
+* Eficiencia: el sistema debe poder manejar varias consultas de manera simultánea sin que se vean tiempos de cargue largos, fallas o errores.
+* Mantenibilidad: el sistema debe estar desarrollado en TypeScript y debe tener una arquitectura modular para facilitar el mantenimiento, además debe tener un desarrollo en Angular para el frontend y Nest.js para el backend.
+* Usabilidad: la interfaz debe ser intuitiva y accesible, cumpliendo con estándares de usabilidad para pacientes de distintas edades.
 
-2.Priorización de atributos de calidad.
-•	Seguridad (Alta/Alta): la seguridad es prioritaria ya que se trata de información médica confidencial.
-•	Privacidad (Alta/Alta): existen normas legales y sanitarias como el consentimiento informado o autorización para manipulación de datos.
-•	Integridad de los Datos (Alta/Alta): La información médica debe estar completa, correcta y protegida.
-•	Escalabilidad (Alta/Alta): El sistema debe poder expandirse a múltiples sedes sin perder su rendimiento.
-•	Disponibilidad (Alta/Media): El sistema debe estar activo durante las horas de atención clínica.
-•	Trazabilidad (Alta/Media): Se debe registrar toda la actividad para auditoría médica y legal.
-•	Usabilidad (Alta /Media): es importante para la correcta interacción de los usuarios con la plataforma. 
-•	Mantenibilidad	(Media/Alta): es importante que la plataforma se adapte a futuros cambios.
-•	Interoperabilidad (Media/Media): permite la integración con EPS, laboratorios, etc.
-•	Adaptabilidad (Baja/Media): permite que la plataforma sea adaptable para otros tipos de servicio o entornos.
+**2. Priorización de atributos de calidad.**
+* Seguridad (Alta/Alta): la seguridad es prioritaria ya que se trata de información médica confidencial.
+* Privacidad (Alta/Alta): existen normas legales y sanitarias como el consentimiento informado o autorización para manipulación de datos.
+* Integridad de los Datos (Alta/Alta): La información médica debe estar completa, correcta y protegida.
+* Escalabilidad (Alta/Alta): El sistema debe poder expandirse a múltiples sedes sin perder su rendimiento.
+* Disponibilidad (Alta/Media): El sistema debe estar activo durante las horas de atención clínica.
+* Trazabilidad (Alta/Media): Se debe registrar toda la actividad para auditoría médica y legal.
+* Usabilidad (Alta /Media): es importante para la correcta interacción de los usuarios con la plataforma. 
+* Mantenibilidad	(Media/Alta): es importante que la plataforma se adapte a futuros cambios.
+* Interoperabilidad (Media/Media): permite la integración con EPS, laboratorios, etc.
+* Adaptabilidad (Baja/Media): permite que la plataforma sea adaptable para otros tipos de servicio o entornos.
+
 3.Definición de ASR’s.
 Tiempo optimo de reserva de citas.
 Descripción: El sistema debe garantizar que las solicitudes de reserva de citas se procesen en un tiempo máximo de 2 segundos, incluso ante concurrencia alta.
