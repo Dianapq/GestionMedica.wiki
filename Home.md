@@ -133,6 +133,7 @@ Justificación: para cumplir el ASR de Escalabilidad para Incremento Masivo de U
 Propuesta de Arquitectura Técnica
 * Backend (Nest.js)
 * Monorepo o microservicios con @nestjs/cli: Auth Module: JWT, Passport, OAuth2.
+```
 src/
 │
 ├── auth/                # Autenticación, JWT, estrategias
@@ -143,6 +144,8 @@ src/
 ├── dashboard/           # Estadísticas y métricas del sistema
 ├── common/              # Pipes, guards, interceptors, decorators
 └── main.ts              # Punto de entrada
+
+```
 
 * WebSockets/Gateway: notificaciones en tiempo real.
 
